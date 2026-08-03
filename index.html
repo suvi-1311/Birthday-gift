@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Happy Birthday 🎉</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd86f,#7afcff);
+    background-size:300% 300%;
+    animation:bg 10s ease infinite;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+canvas{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+}
+
+.card{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:420px;
+    padding:35px 25px;
+    text-align:center;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+    color:white;
+    animation:pop 1s ease;
+}
+
+@keyframes pop{
+    from{
+        opacity:0;
+        transform:scale(.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+h1{
+    font-size:2.4rem;
+    margin-bottom:10px;
+}
+
+h2{
+    margin-bottom:18px;
+    color:#fffbe8;
+}
+
+p{
+    line-height:1.7;
+    font-size:1rem;
+}
+
+button{
+    margin-top:25px;
+    padding:14px 28px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#ff3d77;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+@media(max-width:500px){
+
+h1{
+    font-size:2rem;
+}
+
+h2{
+    font-size:1.2rem;
+}
+
+p{
+    font-size:.95rem;
+}
+
+button{
+    width:100%;
+}
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+<h1>🎂 Happy Birthday! 🎉</h1>
+
+<h2>Dear Best Friend ❤️</h2>
+
+<p>
+May your birthday be filled with laughter, love,
+joy and unforgettable memories.
+May every dream you have come true and every
+day bring new happiness into your life.
+Have an amazing year ahead! 🥳🎁🎈
+</p>
+
+<button onclick="celebrate()">
+🎉 Celebrate
+</button>
+
+</div>
+
+<script>
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+const colors=[
+"#ff595e",
+"#ffca3a",
+"#8ac926",
+"#1982c4",
+"#6a4c93",
+"#ff99c8",
+"#ffffff"
+];
+
+let confetti=[];
+
+function createConfetti(count){
+
+for(let i=0;i<count;i++){
+
+confetti.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height-canvas.height,
+
+r:Math.random()*8+4,
+
+color:colors[Math.floor(Math.random()*colors.length)],
+
+speed:Math.random()*3+2,
+
+tilt:Math.random()*10-5,
+
+angle:Math.random()*360
+
+});
+
+}
+
+}
+
+createConfetti(220);
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+confetti.forEach(c=>{
+
+ctx.save();
+
+ctx.translate(c.x,c.y);
+
+ctx.rotate(c.angle*Math.PI/180);
+
+ctx.fillStyle=c.color;
+
+ctx.fillRect(-c.r/2,-c.r/2,c.r,c.r*1.6);
+
+ctx.restore();
+
+c.y+=c.speed;
+c.angle+=3;
+c.x+=Math.sin(c.angle*0.03);
+
+if(c.y>canvas.height+20){
+
+c.y=-20;
+c.x=Math.random()*canvas.width;
+
+}
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+function celebrate(){
+
+createConfetti(150);
+
+const messages=[
+"🎂 Happy Birthday! 🥳",
+"🎉 Wishing you endless happiness!",
+"🎁 May all your dreams come true!",
+"❤️ Stay blessed and keep smiling!"
+];
+
+alert(messages[Math.floor(Math.random()*messages.length)]);
+}
+</script>
+
+</body>
+</html>
